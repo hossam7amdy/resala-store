@@ -11,7 +11,13 @@ const GoogleLoginButton = () => {
   const handleGoogleLogin = useCallback(async () => {
     setIsLoading(true)
     try {
-      await loginWithGoogle(`${location.origin}/auth/google/callback`)
+      const error = await loginWithGoogle(
+        `${location.origin}/auth/google/callback`
+      )
+      if (error) {
+        console.error('Google login failed:', error)
+        setIsLoading(false)
+      }
     } catch (error) {
       console.error('Google login failed:', error)
       setIsLoading(false)

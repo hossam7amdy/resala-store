@@ -15,7 +15,11 @@ const GoogleCallbackPage = () => {
     const processCallback = async () => {
       try {
         const queryParams = Object.fromEntries(searchParams.entries())
-        await handleGoogleCallback(queryParams)
+        const callbackError = await handleGoogleCallback(queryParams)
+        if (callbackError) {
+          setError(callbackError)
+          return
+        }
         push('/account')
       } catch (error: any) {
         setError(error?.message || error)

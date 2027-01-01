@@ -23,18 +23,18 @@
     "@plugins/reviews": "workspace:*"
   },
   "devDependencies": {
-    "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.4",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "eslint-plugin-unused-imports": "^4.3.0",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "eslint-plugin-unused-imports": "^4.4.1",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "prettier": "^3.6.2",
-    "turbo": "^2.6.1",
-    "typescript-eslint": "^8.47.0"
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.19",
+    "typescript-eslint": "^8.79.0"
   },
   "lint-staged": {
     "*": [
@@ -47,6 +47,17 @@
   "engines": {
     "node": ">=20.16.0",
     "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "ajv@>=7.0.0-alpha.0 <8.18.0": ">=8.18.0",
+      "domutils@<=4.0.2": ">=4.1.2",
+      "glob@>=9.0.0 <15.0.14": ">=15.0.14",
+      "minimatch@>=7.0.0 <=11.0.7": ">=11.0.33",
+      "postcss@<=8.5.22": ">=8.5.35",
+      "semver@>=7.0.0 <7.8.6": ">=7.8.6",
+      "tar@<8.2.1": ">=8.2.4"
+    }
   },
   "packageManager": "pnpm@10.16.1"
 }
