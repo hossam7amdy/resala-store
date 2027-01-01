@@ -61,6 +61,13 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
       }
     }
 
+    if (!http.jwtSecret) {
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        'JWT secret is not configured'
+      )
+    }
+
     const token = generateJwtTokenForAuthIdentity(
       { authIdentity, actorType: actor_type },
       {

@@ -133,7 +133,10 @@ export async function loginWithGoogle(callbackUrl: string) {
   })
 
   if (typeof authUrl !== 'string') {
-    redirect(authUrl.location)
+    if ('location' in authUrl) {
+      redirect(authUrl.location)
+    }
+    return 'Authentication requires additional verification'
   }
 
   try {
@@ -154,6 +157,9 @@ export async function loginWithGoogle(callbackUrl: string) {
 export async function handleGoogleCallback(queryParams: Record<string, any>) {
   try {
     const token = await sdk.auth.callback('customer', 'google', queryParams)
+    if (typeof token !== 'string') {
+      return 'Authentication requires additional verification'
+    }
     await setAuthToken(token)
     const customerCacheTag = await getCacheTag('customers')
     revalidateTag(customerCacheTag)
